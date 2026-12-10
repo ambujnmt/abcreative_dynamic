@@ -1,0 +1,77 @@
+/* =========================================================
+   ABCreative – extra styles (everything else is Bootstrap 5)
+   ========================================================= */
+
+/* ---------- Colours ---------- */
+/* Bootstrap "primary" = ABCreative teal (btn-primary, text-primary, link-primary) */
+:root {
+    --bs-primary: #147A87;
+    --bs-primary-rgb: 20, 122, 135;
+    --bs-link-color: #147A87;
+    --bs-link-color-rgb: 20, 122, 135;
+    --bs-link-hover-color: #0F6672;
+    --bs-link-hover-color-rgb: 15, 102, 114;
+    --bs-body-font-family: 'Poppins', sans-serif;
+}
+.btn-primary {
+    --bs-btn-bg: #147A87;
+    --bs-btn-border-color: #147A87;
+    --bs-btn-hover-bg: #0F6672;
+    --bs-btn-hover-border-color: #0F6672;
+    --bs-btn-active-bg: #0F6672;
+    --bs-btn-active-border-color: #0F6672;
+}
+.bg-menu  { background-color: #5B6770; }   /* menu bar – lighter than the logo strip */
+.bg-slate { background-color: #3D464C; }   /* logo strip + reviews */
+
+/* ---------- Header ---------- */
+.logo { height: 50px; width: auto; }
+.navbar .btn-outline-light.active { background: #fff; color: #5B6770; }
+
+/* ---------- Hero ---------- */
+.hero { min-height: 80vh; }
+/* .hero-video { filter: grayscale(100%); } */
+
+/* ---------- Client logos: slowly left, then right ---------- */
+.logo-track { width: max-content; animation: logos var(--logo-time, 40s) ease-in-out infinite alternate; }
+.logo-slider:hover .logo-track { animation-play-state: paused; }
+.logo-box { width: 160px; height: 76px; flex-shrink: 0; }
+.logo-box img { max-height: 56px; }
+@keyframes logos { to { transform: translateX(calc(-1 * var(--logo-distance, 0px))); } }
+
+/* ---------- Gallery ---------- */
+#workFilters .btn.active { background: #212529; color: #fff; }
+.work-link img { transition: transform .4s; }
+.work-link:hover img { transform: scale(1.05); }
+.play-btn { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;}
+
+/* ---------- Cards / steps ---------- */
+.card { transition: transform .3s; }
+a.card:hover { transform: translateY(-5px); }
+.step { width: 42px; height: 42px; pointer-events: none; }
+
+/* ---------- Footer ---------- */
+footer a { text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+.nav-link{color: #fff;}
+
+
+@media (min-width: 1200px) {
+    .container, .container-lg, .container-md, .container-sm, .container-xl {
+        max-width: 1260px;
+    }
+}
+.footer-pera{
+    color: rgba(var(--bs-white-rgb),var(--bs-text-opacity))!important;
+}
+button.btn.btn-outline-light.rounded-circle {
+    width: 38px;
+    height: 38px;
+    font-size: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.logo-filt{
+    filter: invert(1);
+}
