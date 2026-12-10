@@ -1,0 +1,6 @@
+/* Styles for the CMS section types that do not exist on the original homepage
+   (Text, Image + text, Cards). The original style.css is unchanged. */
+.rich-text > :last-child { margin-bottom: 0; }
+.rich-text h2, .rich-text h3, .rich-text h4 { font-weight: 600; margin-top: 1.5rem; }
+.rich-text a { font-weight: 600; }
+.rich-text blockquote { border-left: 4px solid var(--bs-primary); padding-left: 1rem; color: var(--bs-secondary-color); }
