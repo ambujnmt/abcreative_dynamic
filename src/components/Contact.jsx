@@ -5,7 +5,7 @@ import { L, T } from './LanguageProvider';
 export default function Contact({ section, settings }) {
   const { contact, socialLinks } = settings;
   return (
-    <section className="py-5" id={section.anchor || undefined}>
+    <section className={section.settings?.background === 'tinted' ? 'py-5 service-contact-sec' : 'py-5'} id={section.anchor || undefined}>
       <div className="container py-lg-4">
         <div className="row g-4 g-lg-5">
           <div className="col-lg-6">

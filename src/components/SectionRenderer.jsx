@@ -4,7 +4,9 @@ import Contact from './Contact';
 import Hero from './Hero';
 import ImageText from './ImageText';
 import NextSteps from './NextSteps';
+import PageBanner from './PageBanner';
 import RichText from './RichText';
+import ServiceDetail from './ServiceDetail';
 import Services from './Services';
 import SpecialisedServices from './SpecialisedServices';
 import Testimonials from './Testimonials';
@@ -26,6 +28,8 @@ const COMPONENTS = {
   rich_text: RichText,
   image_text: ImageText,
   cards: Cards,
+  page_banner: PageBanner,
+  service_detail: ServiceDetail,
 };
 
 export default function SectionRenderer({ sections, settings }) {

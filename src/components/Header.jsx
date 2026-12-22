@@ -1,8 +1,72 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { loadBootstrap } from '@/lib/bootstrap';
 import { L, useLang } from './LanguageProvider';
+
+/**
+ * Menu item with sub-items (e.g. "Specialised services"): the custom dropdown of the new design.
+ * Desktop: opens on hover or click, closes when the mouse leaves. Mobile: opens/closes on tap inside the
+ * collapsed menu. A click outside or closing the mobile menu closes it too.
+ */
+function NavDropdown({ item, menuRef, onNavigate }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const outside = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    };
+    const nav = menuRef.current;
+    const close = () => setOpen(false);
+    document.addEventListener('click', outside);
+    nav?.addEventListener('hidden.bs.collapse', close);
+    return () => {
+      document.removeEventListener('click', outside);
+      nav?.removeEventListener('hidden.bs.collapse', close);
+    };
+  }, [menuRef]);
+
+  return (
+    <li
+      className={`nav-item custom-dropdown${open ? ' open' : ''}`}
+      ref={ref}
+      onMouseLeave={() => {
+        if (window.innerWidth >= 992) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        className="nav-link custom-dropdown-toggle"
+        aria-expanded={open ? 'true' : 'false'}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setOpen((o) => !o);
+        }}
+      >
+        <L v={item.label} /> <span className="dropdown-arrow">▼</span>
+      </button>
+      <ul className="custom-dropdown-menu">
+        {item.children.map((child) => (
+          <li key={child.id}>
+            <a
+              href={child.url}
+              target={child.target === '_blank' ? '_blank' : undefined}
+              rel={child.target === '_blank' ? 'noopener' : undefined}
+              onClick={() => {
+                setOpen(false);
+                onNavigate();
+              }}
+            >
+              <L v={child.label} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
 
 /**
  * Navigation bar. Links: admin → Navigation menus → "Header navigation".
@@ -45,20 +109,7 @@ export default function Header({ settings, items = [], currentPath = '/' }) {
           <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-3 py-3 py-lg-0">
             {items.map((item) =>
               item.children?.length ? (
-                <li className="nav-item dropdown" key={item.id}>
-                  <a className={`nav-link dropdown-toggle${item.url === currentPath ? ' active' : ''}`} href={item.url} role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <L v={item.label} />
-                  </a>
-                  <ul className="dropdown-menu">
-                    {item.children.map((child) => (
-                      <li key={child.id}>
-                        <a className="dropdown-item" href={child.url} target={child.target === '_blank' ? '_blank' : undefined} rel={child.target === '_blank' ? 'noopener' : undefined} onClick={closeMenu}>
-                          <L v={child.label} />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
+                <NavDropdown key={item.id} item={item} menuRef={menuRef} onNavigate={closeMenu} />
               ) : (
                 <li className="nav-item" key={item.id}>
                   <a

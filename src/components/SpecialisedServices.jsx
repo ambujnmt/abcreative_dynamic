@@ -18,9 +18,11 @@ export default function SpecialisedServices({ section }) {
               <span>
                 <L v={section.subtitle} />
               </span>{' '}
-              <a href={section.button_url || '#'} className="link-primary fw-semibold">
-                <L v={section.button_label} />
-              </a>
+              {section.button_url && (section.button_label?.en || section.button_label?.nl) ? (
+                <a href={section.button_url} className="link-primary fw-semibold">
+                  <L v={section.button_label} />
+                </a>
+              ) : null}
             </p>
           </div>
         </div>
